@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page { display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .active { display: flex; }
+        .fade-in { animation: fadeIn 1.2s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        body { background-color: #fffafb; touch-action: manipulation; }
+    </style>
+</head>
+<body class="text-gray-800 font-sans">
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page active fade-in bg-rose-50">
+        <div class="text-6xl mb-6">💌</div>
+        <h1 class="text-2xl font-bold text-rose-600 mb-4">MAMA & PAPA, Aapke liye ek chota sa tohfa...</h1>
+        <button onclick="startExperience()" class="bg-rose-500 text-white px-10 py-4 rounded-full shadow-lg font-bold text-lg">Open Message</button>
+    </div>
+
+    <div id="page2" class="page bg-white">
+        <h2 class="text-4xl font-bold text-rose-600 mb-4">22 Years!</h2>
+        <div class="w-24 h-1 bg-rose-200 mb-6 mx-auto"></div>
+        <p class="text-xl text-gray-600 px-4 leading-relaxed">
+            MashAllah, 22 saal ka ye khoobsurat safar... <br>
+            Aap dono ne har mushkil aur har khushi mein ek doosre ka saath nibhaya.
+        </p>
+        <button onclick="nextPage(3)" class="mt-12 bg-rose-100 text-rose-600 px-6 py-2 rounded-full font-bold">Next →</button>
+    </div>
+
+    <div id="page3" class="page bg-yellow-50">
+        <div class="text-5xl mb-4">🤫</div>
+        <h2 class="text-2xl font-bold text-orange-600 mb-6">Mama ke liye ek khas pegham...</h2>
+        <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-orange-100 mx-4">
+            <p class="text-lg text-gray-700 leading-relaxed font-medium">
+                "Mama, meri ek choti si request hai... <br> 
+                Aaj ke baad mujhe kam bilkul na kaha karen, <br>
+                kyunke mujhe kam karna bilkul nahi pasand! <br>
+                Bari mehrbani hogi aapki." 😂
+            </p>
+        </div>
+        <button onclick="nextPage(4)" class="mt-12 bg-orange-100 text-orange-600 px-6 py-2 rounded-full font-bold">Next →</button>
+    </div>
+
+    <div id="page4" class="page bg-rose-50">
+        <h2 class="text-3xl font-bold text-rose-600 mb-6">Hamari Dua ❤️</h2>
+        <p class="text-xl text-gray-600 italic px-6 leading-loose">
+            Allah aap dono ki jodi ko hamesha salamat rakhe. <br>
+            Aapka pyaar aur ye ghar hamesha yunhi mehekta rahe. <br>
+            Aap dono hamari dunya hain!
+        </p>
+        <button onclick="nextPage(5)" class="mt-12 bg-rose-100 text-rose-600 px-6 py-2 rounded-full font-bold">Next →</button>
+    </div>
+
+    <div id="page5" class="page bg-white">
+        <div class="text-6xl mb-4">🎉</div>
+        <h1 class="text-3xl font-bold text-rose-600">Happy 22nd Anniversary!</h1>
+        <p class="text-gray-500 mt-2 font-medium">17 April 2026</p>
+        <div class="mt-10 p-8 border-2 border-dashed border-rose-200 rounded-2xl bg-rose-50">
+            <p class="text-xl font-semibold text-rose-700">Aapka din bohot bohot mubarak ho!</p>
+        </div>
+        <p class="mt-12 text-sm text-gray-400">Made with love by your favorite child ✨</p>
+    </div>
+
+    <script>
+        function startExperience() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Audio play failed", e));
+            nextPage(2);
+        }
+
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active', 'fade-in');
+            });
+            const current = document.getElementById('page' + pageNum);
+            current.classList.add('active', 'fade-in');
+            // Scroll to top for mobile
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
